@@ -1,3 +1,50 @@
 {
-  "$schema": "https://json-schema.org/draft/2020-12/schema"
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/arena.json",
+  "title": "PG-Murder Arena File",
+  "description": "The definition of a arena file",
+  "type": "object",
+  "properties": {
+    "name": {
+      "description": "The internal name of the arena",
+      "type": "string"
+    },
+    "displayName": {
+      "description": "The name to show in UIs and titles (optional)",
+      "type": "string"
+    },
+    "builder": {
+      "description": "The builder(s) of the map",
+      "type": "string"
+    },
+    "world": {
+      "description": "The internal name of the map",
+      "type": "string"
+    },
+    "spawns": {
+      "description": "The player spawns",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 5,
+        "items": {
+          "type": "number"
+        }
+      }
+    },
+    "clues": {
+      "description": "The clue spawns",
+      "type": "array",
+      "items": {
+        "type": "array",
+        "minItems": 3,
+        "maxItems": 3,
+        "items": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "required": ["name", "builder", "world", "spawns", "clues"]
 }
