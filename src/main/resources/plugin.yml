@@ -1,0 +1,3 @@
+name: PG-Murder
+main: com.github.mh321Productions.pgMurder.Main
+version: ${version}
