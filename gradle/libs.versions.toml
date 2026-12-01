@@ -1,0 +1,7 @@
+[plugins]
+
+[libraries]
+paper-api = { module = "io.papermc.paper:paper-api", version = "1.19.3-R0.1-SNAPSHOT" }
+kotlinx-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.13.0"}
+
+[versions]

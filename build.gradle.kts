@@ -1,5 +1,6 @@
 plugins {
     kotlin("jvm") version "2.4.21"
+    kotlin("plugin.serialization") version "2.4.21"
     id("io.ktor.plugin") version "3.6.2"
 }
 
@@ -15,7 +16,12 @@ repositories {
 
 dependencies {
     testImplementation(kotlin("test"))
-    compileOnly("io.papermc.paper:paper-api:1.19.3-R0.1-SNAPSHOT")
+    testImplementation("org.junit.jupiter:junit-jupiter-params:6.1.2")
+    testImplementation(libs.paper.api)
+
+    compileOnly(libs.paper.api)
+
+    implementation(libs.kotlinx.serialization)
 }
 
 java {
