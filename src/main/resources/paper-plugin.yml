@@ -3,3 +3,10 @@ description: Our new Murder plugin for PixelGames
 main: com.github.mh321Productions.pgMurder.Main
 version: ${version}
 api-version: '26.3'
+
+dependencies:
+  server:
+    ServerAPI:
+      load: BEFORE
+      required: false
+      join-classpath: false

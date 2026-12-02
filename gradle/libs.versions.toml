@@ -3,5 +3,6 @@
 [libraries]
 paper-api = { module = "io.papermc.paper:paper-api", version = "26.3.build.+" }
 kotlinx-serialization = { module = "org.jetbrains.kotlinx:kotlinx-serialization-json", version = "1.13.0"}
+serverApi = { module = "io.github.MH321Productions:ServerAPI", version = "0.1.0" }
 
 [versions]

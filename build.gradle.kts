@@ -12,6 +12,7 @@ repositories {
     maven(url = "https://repo.papermc.io/repository/maven-public/") {
         name = "papermc"
     }
+    mavenLocal()
 }
 
 dependencies {
@@ -20,6 +21,7 @@ dependencies {
     testImplementation(libs.paper.api)
 
     compileOnly(libs.paper.api)
+    compileOnly(libs.serverApi)
 
     implementation(libs.kotlinx.serialization)
 }
