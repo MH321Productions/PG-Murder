@@ -1,7 +1,7 @@
 plugins {
     kotlin("jvm") version "2.4.21"
     kotlin("plugin.serialization") version "2.4.21"
-    id("io.ktor.plugin") version "3.6.2"
+    id("com.gradleup.shadow") version "9.6.1"
 }
 
 group = "com.github.MH321Productions"
@@ -44,10 +44,16 @@ tasks {
             )
         }
     }
-}
 
-ktor {
-    fatJar {
-        archiveFileName = "PG-Murder.jar"
+    shadowJar {
+        duplicatesStrategy = DuplicatesStrategy.INCLUDE
+    }
+
+    register<Copy>("copyToServer") {
+        dependsOn(shadowJar)
+        description = "Copies plugin file to specified server"
+        from("build/libs")
+        into(project.gradle.startParameter.projectProperties["serverDir"] ?: throw GradleException("serverDir property is missing"))
+        include("${project.name}-${project.version}-all.jar")
     }
 }
