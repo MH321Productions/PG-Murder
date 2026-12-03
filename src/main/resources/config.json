@@ -1,0 +1,24 @@
+{
+  "$schema": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/config.json",
+  "playerCount": {
+    "min": 3,
+    "max": 12
+  },
+  "timer": {
+    "lobby": 60,
+    "spawn": 10,
+    "arrow": 10,
+    "kill": 30,
+    "clue": 30
+  },
+  "lobbies": {
+    "main": {
+      "world": "minecraft:overworld",
+      "loc": [-20.5,33,-34.5,-180,0]
+    },
+    "waiting": {
+      "world": "pg-murder:lobby",
+      "loc": [64.5,57,-263.5,180,0]
+    }
+  }
+}
