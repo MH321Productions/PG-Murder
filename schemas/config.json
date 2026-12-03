@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/config.json",
+  "title": "PG-Murder Config File",
+  "description": "The definition of the plugin configuration file",
+  "type": "object",
+  "properties": {
+    "playerCount": {
+      "type": "object",
+      "properties": {
+        "min": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "max": {
+          "type": "integer",
+          "minimum": 3
+        }
+      },
+      "required": ["min", "max"]
+    },
+    "timer": {
+      "type": "object",
+      "properties": {
+        "lobby": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "spawn": {
+          "type": "integer",
+          "minimum": 3
+        },
+        "arrow": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "kill": {
+          "type": "integer",
+          "minimum": 10
+        },
+        "clue": {
+          "type": "integer",
+          "minimum": 1
+        }
+      },
+      "required": ["arrow", "clue", "kill", "lobby", "spawn"]
+    },
+    "lobbies": {
+      "type": "object",
+      "properties": {
+        "main": {
+          "type": "object",
+          "properties": {
+            "world": {
+              "type": "string"
+            },
+            "loc": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 5,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": ["loc", "world"]
+        },
+
+        "waiting": {
+          "type": "object",
+          "properties": {
+            "world": {
+              "type": "string"
+            },
+            "loc": {
+              "type": "array",
+              "minItems": 3,
+              "maxItems": 5,
+              "items": {
+                "type": "number"
+              }
+            }
+          },
+          "required": ["loc", "world"]
+        }
+      },
+      "required": ["main", "waiting"]
+    }
+  },
+  "required": ["playerCount", "timer", "lobbies"]
+}
