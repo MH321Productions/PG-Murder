@@ -9,9 +9,7 @@ version = "0.0.1"
 
 repositories {
     mavenCentral()
-    maven(url = "https://repo.papermc.io/repository/maven-public/") {
-        name = "papermc"
-    }
+    maven(url = "https://repo.papermc.io/repository/maven-public/") //PaperMC
     mavenLocal()
 }
 
