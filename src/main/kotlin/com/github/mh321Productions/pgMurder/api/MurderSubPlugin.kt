@@ -12,11 +12,9 @@ class MurderSubPlugin(private val main: Main) : SubPlugin {
     override val dataFolder = main.dataFolder
     override val logger = main.logger
     override val configInfo = ConfigInfo("murder", null, null)
-    override val startTriggers = listOf<Trigger>()
+    override val startTriggers = listOf<Trigger>() //TODO: Implement triggers
 
-    override fun isPlayerInGame(player: Player): Boolean {
-        TODO("Not yet implemented")
-    }
+    override fun isPlayerInGame(player: Player) = main.arenas.loaded.any { it.players.any { p -> p.player == player } }
 
     override fun getWorldName(world: World) = world.name
 
