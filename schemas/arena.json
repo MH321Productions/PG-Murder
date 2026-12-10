@@ -23,27 +23,11 @@
     },
     "spawns": {
       "description": "The player spawns",
-      "type": "array",
-      "items": {
-        "type": "array",
-        "minItems": 3,
-        "maxItems": 5,
-        "items": {
-          "type": "number"
-        }
-      }
+      "$ref": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/location.json"
     },
     "clues": {
       "description": "The clue spawns",
-      "type": "array",
-      "items": {
-        "type": "array",
-        "minItems": 3,
-        "maxItems": 3,
-        "items": {
-          "type": "number"
-        }
-      }
+      "$ref": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/location.json"
     }
   },
   "required": ["name", "builder", "world", "spawns", "clues"]

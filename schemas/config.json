@@ -49,43 +49,25 @@
       "type": "object",
       "properties": {
         "main": {
-          "type": "object",
-          "properties": {
-            "world": {
-              "type": "string"
-            },
-            "loc": {
-              "type": "array",
-              "minItems": 3,
-              "maxItems": 5,
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          "required": ["loc", "world"]
+          "description": "The main lobby",
+          "$ref": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/locationWithWorld.json"
         },
 
         "waiting": {
-          "type": "object",
-          "properties": {
-            "world": {
-              "type": "string"
-            },
-            "loc": {
-              "type": "array",
-              "minItems": 3,
-              "maxItems": 5,
-              "items": {
-                "type": "number"
-              }
-            }
-          },
-          "required": ["loc", "world"]
+          "description": "The waiting lobby",
+          "$ref": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/locationWithWorld.json"
         }
       },
       "required": ["main", "waiting"]
+    },
+    "triggers": {
+      "description": "The list of starting trigger locations",
+      "type": "array",
+      "items": {
+        "$ref": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/locationWithWorld.json"
+      },
+      "minItems": 1
     }
   },
-  "required": ["playerCount", "timer", "lobbies"]
+  "required": ["playerCount", "timer", "lobbies", "triggers"]
 }
