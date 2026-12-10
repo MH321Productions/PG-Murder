@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/locationWithWorld.json",
+  "title": "Bukkit Location w/ world",
+  "description": "The serialization of a Bukkit Location as a List of numbers (with the world identifier)",
+  "type": "object",
+  "properties": {
+    "world": {
+      "description": "The name (or namespaced key) of the world",
+      "type": "string"
+    },
+    "loc": {
+      "description": "The location coordinates",
+      "$ref": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/location.json"
+    }
+  },
+  "required": ["loc", "world"]
+}
