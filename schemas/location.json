@@ -9,6 +9,7 @@
     "minItems": 3,
     "maxItems": 5,
     "items": {
+      "description": "The x, y, z (and optionally, the yaw and pitch) components",
       "type": "number"
     }
   }
