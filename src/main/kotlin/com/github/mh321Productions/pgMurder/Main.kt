@@ -2,27 +2,23 @@ package com.github.mh321Productions.pgMurder
 
 import com.github.mh321Productions.pgMurder.api.MurderSubPlugin
 import com.github.mh321Productions.pgMurder.data.ConfigData
+import com.github.mh321Productions.pgMurder.managers.ArenaManager
+import io.github.mh321productions.serverapi.api.ServerAPI
+import io.github.mh321productions.serverapi.module.ModuleType
 import kotlinx.serialization.json.Json
-import org.bukkit.Location
-import org.bukkit.NamespacedKey
-import org.bukkit.World
-import org.bukkit.WorldCreator
-import org.bukkit.event.EventHandler
-import org.bukkit.event.Listener
-import org.bukkit.event.player.PlayerJoinEvent
 import org.bukkit.plugin.java.JavaPlugin
 import java.io.File
 import java.io.FileOutputStream
 
-class Main : JavaPlugin(), Listener {
+class Main : JavaPlugin() {
 
     val json = Json { ignoreUnknownKeys = true; allowComments = true; prettyPrint = true }
 
-    //lateinit var api: ServerAPI
+    lateinit var api: ServerAPI
     lateinit var conf: ConfigData
+    lateinit var arenas: ArenaManager
 
     private lateinit var subPlugin: MurderSubPlugin
-    private lateinit var world: World
 
     override fun onEnable() {
         logger.info("Starting up PG-Murder")
@@ -31,12 +27,7 @@ class Main : JavaPlugin(), Listener {
 
         conf = json.decodeFromString(File(dataFolder, "config.json").readText())
 
-        server.pluginManager.registerEvents(this, this)
-
-        world = server.createWorld(WorldCreator(NamespacedKey(this, "test"))) ?: return
-        //world = server.createWorld(WorldCreator("test2")) ?: return
-
-        /*val apiResult = server.servicesManager.getRegistration(ServerAPI::class.java)
+        val apiResult = server.servicesManager.getRegistration(ServerAPI::class.java)
         if (apiResult == null) {
             logger.severe("The Server API could not be loaded, shutting down")
             server.pluginManager.disablePlugin(this)
@@ -46,7 +37,10 @@ class Main : JavaPlugin(), Listener {
 
         subPlugin = MurderSubPlugin(this)
         api.getModule(ModuleType.Config).registerSubPlugin(subPlugin)
-        api.getModule(ModuleType.Logging).registerSubPlugin(subPlugin)*/
+        api.getModule(ModuleType.Logging).registerSubPlugin(subPlugin)
+        api.getModule(ModuleType.Party).registerSubPlugin(subPlugin)
+
+        arenas = ArenaManager(this)
     }
 
     override fun onDisable() {
@@ -62,10 +56,5 @@ class Main : JavaPlugin(), Listener {
             logger.info("The config file doesn't exist, filling it with default config")
             Main::class.java.getResourceAsStream("/config.json")?.transferTo(FileOutputStream(outFile))
         }
-    }
-
-    @EventHandler
-    fun onPlayerJoin(event: PlayerJoinEvent) {
-        event.player.teleport(Location(world, 22.0, 27.0, 40.0))
     }
 }
