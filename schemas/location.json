@@ -1,0 +1,15 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/MH321Productions/PG-Murder/main/schemas/location.json",
+  "title": "Bukkit Location w/o world",
+  "description": "The serialization of a Bukkit Location as a List of numbers (without the world identifier)",
+  "type": "array",
+  "items": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 5,
+    "items": {
+      "type": "number"
+    }
+  }
+}
