@@ -20,5 +20,11 @@
       "world": "pg-murder:lobby",
       "loc": [64.5,57,-263.5,180,0]
     }
-  }
+  },
+  "triggers": [
+    {
+      "world": "minecraft:overworld",
+      "loc": [0, 0, 0]
+    }
+  ]
 }
